@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دليل أدوات وبرامج تكنولوجيا التعليم | EdTech & Design Toolkit</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    }
+
+    :root {
+      --primary: #0f4c81;
+      --primary-dark: #093256;
+      --accent: #0ea5e9;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 34px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+    }
+
+    header p {
+      margin: 0 auto 20px;
+      max-width: 720px;
+      color: #e2e8f0;
+      font-size: 15px;
+    }
+
+    .search-box {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: none;
+      font-size: 15px;
+      outline: none;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .controls {
+      max-width: 1180px;
+      margin: 22px auto 10px;
+      padding: 0 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .filter-btn {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 25px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .grid {
+      max-width: 1180px;
+      margin: 18px auto 45px;
+      padding: 0 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.1);
+    }
+
+    .badge {
+      display: inline-block;
+      background: #e0f2fe;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 19px;
+      color: #0f172a;
+    }
+
+    .card p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .card-btn {
+      background: #f8fafc;
+      color: var(--primary);
+      border: 1px solid #cbd5e1;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .card-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* النافذة المنبثقة للتفاصيل */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      max-width: 560px;
+      width: 100%;
+      border-radius: 16px;
+      padding: 26px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .close-btn {
+      position: left;
+      float: left;
+      background: #f1f5f9;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+      color: #334155;
+    }
+
+    .modal h2 {
+      margin: 6px 0 6px;
+      color: var(--primary);
+      font-size: 22px;
+    }
+
+    .modal-section {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .modal-section h4 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      color: #0f172a;
+    }
+
+    .modal-section p {
+      margin: 0;
+      font-size: 14px;
+      color: #334155;
+    }
+
+    .note-box {
+      background: #fffbeb;
+      border-right: 4px solid #f59e0b;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      color: #78350f;
+      margin-top: 14px;
+    }
+
+    .ext-link {
+      display: inline-block;
+      margin-top: 18px;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .ext-link:hover {
+      background: var(--primary-dark);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+      font-size: 13px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>دليل أدوات وبرامج تكنولوجيا التعليم</h1>
+    <p>مكتبة مرجعية مصنفة لطلاب قسم تكنولوجيا التعليم لتوضيح استخدام كل أداة، متى تناسبك، وملاحظات عملية للتطبيق والعملي</p>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="ابحث باسم الأداة أو التخصص (مثلاً: فيكتور، مونتاج، بايثون، اختبارات)..." oninput="renderTools()" />
+    </div>
+  </header>
+
+  <div class="controls" id="categoryFilters"></div>
+
+  <main class="grid" id="toolsGrid"></main>
+
+  <div class="modal-backdrop" id="modalBackdrop" onclick="closeModalOnBackdrop(event)">
+    <div class="modal" id="modalContent"></div>
+  </div>
+
+  <footer>
+    دليل إرشادي لطلاب تكنولوجيا التعليم — كلية التربية النوعية، جامعة بنها
+  </footer>
+
+  <script>
+    const toolsData = [
+      {
+        name: "Adobe Illustrator",
+        category: "تصميم وفيكتور",
+        summary: "تصميم الشعارات والرسوم الفيكتورية الدقيقة التي لا تفقد جودتها عند التكبير.",
+        usage: "يُستخدم لإنشاء الأيقونات، الشعارات، والرسوم التوضيحية للمشاريع التعليمية والمطبوعات.",
+        whenToUse: "عند الحاجة لرسوم قابلة للتكبير بدون بكسل أو شعارات دقيقة لمشاريع المقررات.",
+        note: "احفظ النسخة الأصلية بصيغة AI أو SVG للتعديل لاحقاً، وصدّر نسخة PNG أو JPG للمعاينة.",
+        url: "https://www.adobe.com/products/illustrator.html"
+      },
+      {
+        name: "Vector Ink & Infinite Design",
+        category: "تصميم وفيكتور",
+        summary: "أدوات مرنة للرسم الفيكتوري والشعارات والرسوم الخطية السريعة.",
+        usage: "مناسبة لتجهيز العناصر الرسومية والشعارات وتجربة الأفكار البصرية بسهولة.",
+        whenToUse: "عند الرغبة في تصميم عناصر فيكتور أو شعارات بخطوات سريعة ومنظمة.",
+        note: "اهتم بتوحيد الألوان والخطوط وتنظيم الطبقات (Layers) لتسهيل التعديل.",
+        url: "https://vectorink.com"
+      },
+      {
+        name: "Canva & Snapseed",
+        category: "مونتاج وصور",
+        summary: "تحسين الصور وتصميم القوالب التعليمية والمنشورات والعناصر البصرية بسرعة.",
+        usage: "يُستخدم لتنسيق الملصقات، تحسين إضاءة وألوان الصور، وإخراج تصاميم جاهزة للمشاركة.",
+        whenToUse: "عند الحاجة لإخراج بصري سريع أو تحسين صور الأنشطة والمناسبات.",
+        note: "تجنب ازدحام التصميم بالنصوص واجعل التباين بين الخط والخلفية واضحاً.",
+        url: "https://www.canva.com"
+      },
+      {
+        name: "CapCut & VivaCut",
+        category: "مونتاج وصور",
+        summary: "مونتاج الفيديوهات التعليمية والقصيرة وإضافة النصوص والانتقالات والصوت.",
+        usage: "يُستخدم لقص المشاهد، تركيب التعليق الصوتي، وإضافة عناوين توضيحية للدروس أو الفعاليات.",
+        whenToUse: "عند إنتاج فيديو شرح قصير أو توثيق نشاط عملي أو فيديو فعالية.",
+        note: "اضبط مستوى الصوت بحيث يكون صوت الشرح واضحاً فوق أي موسيقى خلفية.",
+        url: "https://www.capcut.com"
+      },
+      {
+        name: "HTML, CSS & JavaScript",
+        category: "برمجة وويب",
+        summary: "اللغات الأساسية لبناء صفحات وتطبيقات الويب التفاعلية التي تعمل مباشرة في المتصفح.",
+        usage: "تُستخدم لهيكلة الصفحات وتنسيق الألوان والخطوط وإضافة التفاعل والأزرار والنماذج.",
+        whenToUse: "عند بناء موقع تعليمي، أداة تفاعلية، أو مشروع ويب يُرفع على GitHub.",
+        note: "ابدأ ببناء هيكل بسيط وشغّال أولاً ثم أضف التحسينات البصرية خطوة بخطوة.",
+        url: "https://developer.mozilla.org"
+      },
+      {
+        name: "Python",
+        category: "برمجة وويب",
+        summary: "لغة برمجة واضحة وسهلة القراءة لتعلم المنطق البرمجي، الدوال، والشروط، ومعالجة البيانات.",
+        usage: "تُستخدم في المقررات البرمجية لكتابة الخوارزميات، بناء البرامج البسيطة، وأتمتة المهام.",
+        whenToUse: "عند تعلم أساسيات البرمجة أو حل المسائل البرمجية وتطبيق الدوال والشروط.",
+        note: "اختبر كل دالة أو شرط على حالات مختلفة للتأكد من عدم وجود أخطاء منطقية.",
+        url: "https://www.python.org"
+      },
+      {
+        name: "GitHub",
+        category: "برمجة وويب",
+        summary: "منصة لاستضافة أكواد المشاريع البرمجية ومشاركتها ونشر صفحات الويب عبر GitHub Pages.",
+        usage: "تُستخدم لحفظ ملفات المشروع، تتبع التعديلات، والحصول على رابط مباشر للمشروع.",
+        whenToUse: "عند تسليم مشروع ويب برمجي أو مشاركة رابط التطبيق مع المشرفين والمقيّمين.",
+        note: "تأكد من وجود ملف index.html في الجذر الرئيسي للمستودع عند تفعيل GitHub Pages.",
+        url: "https://github.com"
+      },
+      {
+        name: "PowerPoint & Canva Presentations",
+        category: "عروض تقديمية",
+        summary: "إعداد العروض التقديمية المنظمة لدعم الشرح والمناقشات والمحاضرات.",
+        usage: "تُستخدم لتلخيص الأفكار في شرائح بصرية بعناوين واضحة وصور داعمة.",
+        whenToUse: "عند عرض فكرة مشروع، شرح درس، أو تقديم ملخص بحث أمام لجنة أو زملاء.",
+        note: "اجعل كل شريحة تركز على فكرة رئيسية واحدة وتجنب كتابة فقرات طويلة جداً.",
+        url: "https://www.microsoft.com/powerpoint"
+      },
+      {
+        name: "Google Forms & Kahoot",
+        category: "اختبارات وتقييم",
+        summary: "بناء الاختبارات الإلكترونية، الاستبيانات، والأنشطة التفاعلية لقياس فهم المتعلمين.",
+        usage: "تُستخدم لجمع التغذية الراجعة، إجراء اختبارات قصيرة، أو إشراك الطلاب بأسئلة تفاعلية.",
+        whenToUse: "عند تقييم استيعاب الطلاب بعد درس أو جمع آراء حول منتج تعليمي.",
+        note: "صِغ الأسئلة بوضوح وحدد هدف كل سؤال لقياس ناتج تعلم محدد.",
+        url: "https://docs.google.com/forms"
+      }
+    ];
+
+    const categories = ["الكل", ...new Set(toolsData.map(t => t.category))];
+    let activeCategory = "الكل";
+
+    function renderFilters() {
+      const container = document.getElementById("categoryFilters");
+      container.innerHTML = categories.map(cat => `
+        <button class="filter-btn ${cat === activeCategory ? "active" : ""}" onclick="selectCategory('${cat}')">
+          ${cat}
+        </button>
+      `).join("");
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      renderFilters();
+      renderTools();
+    }
+
+    function renderTools() {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const grid = document.getElementById("toolsGrid");
+
+      const filtered = toolsData.filter(tool => {
+        const matchesCategory = activeCategory === "الكل" || tool.category === activeCategory;
+        const matchesSearch =
+          tool.name.toLowerCase().includes(query) ||
+          tool.category.toLowerCase().includes(query) ||
+          tool.summary.toLowerCase().includes(query) ||
+          tool.usage.toLowerCase().includes(query);
+        return matchesCategory && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; color: #64748b;">لا توجد أدوات مطابقة للبحث الحالي.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((tool, index) => {
+        const realIndex = toolsData.indexOf(tool);
+        return `
+          <article class="card" onclick="openModal(${realIndex})">
+            <div>
+              <span class="badge">${tool.category}</span>
+              <h3>${tool.name}</h3>
+              <p>${tool.summary}</p>
+            </div>
+            <button class="card-btn" type="button">عرض التفاصيل والملاحظات</button>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function openModal(index) {
+      const tool = toolsData[index];
+      const modal = document.getElementById("modalContent");
+      modal.innerHTML = `
+        <button class="close-btn" onclick="closeModal()" aria-label="إغلاق">✕</button>
+        <span class="badge">${tool.category}</span>
+        <h2>${tool.name}</h2>
+        <p style="color:#475569; margin:0;">${tool.summary}</p>
+
+        <div class="modal-section">
+          <h4>لماذا تُستخدم؟</h4>
+          <p>${tool.usage}</p>
+        </div>
+
+        <div class="modal-section">
+          <h4>متى تناسبك؟</h4>
+          <p>${tool.whenToUse}</p>
+        </div>
+
+        <div class="note-box">
+          <strong>ملاحظة عملية:</strong> ${tool.note}
+        </div>
+
+        <a class="ext-link" href="${tool.url}" target="_blank" rel="noopener noreferrer">زيارة الموقع الرسمي</a>
+      `;
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modalBackdrop").classList.remove("open");
+    }
+
+    function closeModalOnBackdrop(event) {
+      if (event.target.id === "modalBackdrop") {
+        closeModal();
+      }
+    }
+
+    renderFilters();
+    renderTools();
+  </script>
+</body>
+</html>
